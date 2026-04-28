@@ -1,0 +1,19 @@
+{
+  "name": "slooze-commodities",
+  "private": true,
+  "description": "Root scripts so CodeSandbox / cloud IDEs can boot API + web together",
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend",
+    "dev": "concurrently -k -n api,web -c cyan,magenta \"npm run start:api\" \"npm run dev:web\"",
+    "start": "npm run dev",
+    "build": "npm run build --prefix backend && npm run build --prefix frontend",
+    "start:api": "npm run build --prefix backend && node backend/dist/src/main.js",
+    "dev:web": "npm run dev --prefix frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

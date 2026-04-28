@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  role      String   @default("STORE_KEEPER")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Product {
+  id            String   @id @default(cuid())
+  name          String
+  sku           String   @unique
+  category      String
+  unit          String
+  quantity      Int      @default(0)
+  /// US cents per unit (BigInt — lines up with SQLite INTEGER; avoids 32‑bit limits)
+  priceCents    BigInt   @default(0)
+  commodityType String?
+  updatedAt     DateTime @updatedAt
+  createdAt     DateTime @default(now())
+}

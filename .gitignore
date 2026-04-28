@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Env secrets (keep .env.example tracked)
+.env
+.env.local
+.env.*.local
+
+# Builds
+**/dist/
+**/.next/
+**/out/
+
+# Logs & OS
+npm-debug.log*
+*.log
+.DS_Store
+
+# SQLite databases (development — do not push)
+**/*.db
+**/*.db-journal
+
+# Prisma
+backend/generated/
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# TypeScript
+*.tsbuildinfo
+
+# Coverage
+coverage/

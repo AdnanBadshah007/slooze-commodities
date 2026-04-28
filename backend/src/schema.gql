@@ -1,0 +1,84 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type AuthPayloadGql {
+  access_token: String!
+  user: UserGql!
+}
+
+type CategoryStatGql {
+  category: String!
+  productCount: Int!
+  totalQuantity: Int!
+}
+
+input CreateProductInput {
+  category: String!
+  commodityType: String
+  name: String!
+  priceCents: Float!
+  quantity: Int!
+  sku: String!
+  unit: String!
+}
+
+type DashboardGql {
+  byCategory: [CategoryStatGql!]!
+  lowStockAlerts: [ProductGql!]!
+  totalProducts: Int!
+  totalQuantity: Int!
+  totalValueCents: Float!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Mutation {
+  createProduct(input: CreateProductInput!): ProductGql!
+  login(email: String!, password: String!): AuthPayloadGql!
+  updateProduct(id: String!, input: UpdateProductInput!): ProductGql!
+}
+
+type ProductGql {
+  category: String!
+  commodityType: String
+  createdAt: DateTime!
+  id: String!
+  name: String!
+  priceCents: Float!
+  quantity: Int!
+  sku: String!
+  unit: String!
+  updatedAt: DateTime!
+}
+
+type Query {
+  dashboard: DashboardGql!
+  product(id: String!): ProductGql!
+  products: [ProductGql!]!
+}
+
+"""Access role for commodities platform"""
+enum Role {
+  MANAGER
+  STORE_KEEPER
+}
+
+input UpdateProductInput {
+  category: String
+  commodityType: String
+  name: String
+  priceCents: Float
+  quantity: Int
+  sku: String
+  unit: String
+}
+
+type UserGql {
+  email: String!
+  id: String!
+  role: Role!
+}
